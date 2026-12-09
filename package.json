@@ -1,0 +1,57 @@
+{
+  "name": "blackstudy-ebooks",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "lint": "eslint .",
+    "pretypecheck": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "test": "bun test",
+    "docs:check": "node scripts/md-check.mjs",
+    "security:scan": "node scripts/security-scan.mjs",
+    "security:audit": "bun audit",
+    "security:verify": "bun run security:scan && bun run security:audit",
+    "verify": "bun run lint && bun run typecheck && bun run security:verify && bun run test && bun run docs:check && bun run build"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "esbuild": "^0.25.12",
+    "terser": "^5.51.3",
+    "ws": "^8.23.0"
+  },
+  "packageManager": "bun@1.4.4",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver",
+    "esbuild",
+    "workerd"
+  ]
+}

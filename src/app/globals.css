@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0d0c;
+  --color-forest: #111512;
+  --color-card: #171c18;
+  --color-line: #2a2b28;
+  --color-paper: #f1f0e8;
+  --color-muted: #96958f;
+  --color-lime: #c8f169;
+  --color-sage: #8ab8a0;
+
+  --font-sans: var(--font-plex-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-source-serif), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-synthesis-weight: none;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* A single off-centre wash behind the hero; no blobs, no animated gradient. */
+  .hero-glow {
+    background:
+      radial-gradient(58% 46% at 72% 34%, rgb(200 241 105 / 0.07), transparent 72%),
+      radial-gradient(42% 38% at 12% 8%, rgb(138 184 160 / 0.05), transparent 70%);
+  }
+
+  /* The reader mock is paper, not a dark card: the contrast is the point. */
+  .paper-page {
+    color: #23261f;
+    background:
+      radial-gradient(120% 100% at 16% 0%, #fbfaf3 0%, #f1f0e8 58%, #e8e6da 100%);
+  }
+
+  .paper-rule {
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(35 38 31 / 0.18) 12%,
+      rgb(35 38 31 / 0.18) 88%,
+      transparent
+    );
+  }
+}

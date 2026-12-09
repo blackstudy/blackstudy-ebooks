@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ebooks",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    // Assumes a new Cloudflare account whose workers.dev subdomain is
+    // `blackstudy`, so the Worker is reachable at
+    // https://ebooks.blackstudy.workers.dev. If the subdomain differs, change
+    // this one line before the first deploy. The paid domain is not registered
+    // yet; when it is, this becomes https://ebooks.blackstudy.dev.
+    "NEXT_PUBLIC_SITE_URL": "https://ebooks.blackstudy.workers.dev"
+  },
+  // PostgreSQL arrives with the shelf (ADR 0003). Create the Neon project and
+  // the Hyperdrive config first, then uncomment this with the real id. Do not
+  // put a connection string in this file; it is a secret.
+  // "hyperdrive": [
+  //   { "binding": "HYPERDRIVE", "id": "<hyperdrive-config-id>" }
+  // ],
+  "observability": {
+    "enabled": true
+  }
+}
