@@ -1,0 +1,172 @@
+{
+  "$comment": "Provenance for every directory under skills/. Update this file whenever a skill is added, removed, or upgraded. A skill with no entry here is not reviewed and must not be used.",
+  "reviewedAt": "2026-12-09",
+  "license": "Project-original skills are covered by the repository root LICENSE (MIT). Vendored skills keep their upstream license file inside their own directory and are redistributed under that license.",
+  "sources": [
+    {
+      "id": "addyosmani",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "sha": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "license": "MIT"
+    },
+    {
+      "id": "openai",
+      "url": "https://github.com/openai/skills",
+      "sha": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "Apache-2.0"
+    }
+  ],
+  "skills": [
+    {
+      "name": "ci-cd-and-automation",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/ci-cd-and-automation/LICENSE",
+      "usedFor": "CI quality gates, deployment strategy, rollback"
+    },
+    {
+      "name": "security-and-hardening",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/security-and-hardening/LICENSE",
+      "usedFor": "Threat-driven hardening of inputs, auth, storage and APIs"
+    },
+    {
+      "name": "security-best-practices",
+      "origin": "vendored",
+      "source": "openai",
+      "license": "Apache-2.0",
+      "licenseFile": "skills/security-best-practices/LICENSE.txt",
+      "usedFor": "Framework-specific security review (Next.js, React, TypeScript)"
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/frontend-ui-engineering/LICENSE",
+      "usedFor": "Production UI quality, accessibility, responsive behaviour"
+    },
+    {
+      "name": "code-review-and-quality",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/code-review-and-quality/LICENSE",
+      "usedFor": "Multi-axis review before merge"
+    },
+    {
+      "name": "git-workflow-and-versioning",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/git-workflow-and-versioning/LICENSE",
+      "usedFor": "Branching, commits, PRs, releases"
+    },
+    {
+      "name": "test-driven-development",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/test-driven-development/LICENSE",
+      "usedFor": "Red-green-refactor for reader and library logic"
+    },
+    {
+      "name": "debugging-and-error-recovery",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/debugging-and-error-recovery/LICENSE",
+      "usedFor": "Root-cause debugging of CI, reader and deployment failures"
+    },
+    {
+      "name": "incremental-implementation",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/incremental-implementation/LICENSE",
+      "usedFor": "Thin, verifiable slices instead of big-bang changes"
+    },
+    {
+      "name": "spec-driven-development",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/spec-driven-development/LICENSE",
+      "usedFor": "Writing the spec before a feature spans more than one file"
+    },
+    {
+      "name": "planning-and-task-breakdown",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/planning-and-task-breakdown/LICENSE",
+      "usedFor": "Ordered tasks, scope estimates, parallel work"
+    },
+    {
+      "name": "performance-optimization",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/performance-optimization/LICENSE",
+      "usedFor": "Frontend, Worker and query performance"
+    },
+    {
+      "name": "documentation-and-adrs",
+      "origin": "vendored",
+      "source": "addyosmani",
+      "license": "MIT",
+      "licenseFile": "skills/documentation-and-adrs/LICENSE",
+      "usedFor": "ADRs, README structure, doc drift and prose review"
+    },
+    {
+      "name": "gh-address-comments",
+      "origin": "vendored",
+      "source": "openai",
+      "license": "Apache-2.0",
+      "licenseFile": "skills/gh-address-comments/LICENSE.txt",
+      "usedFor": "Reading and answering GitHub review threads",
+      "note": "Ships scripts/fetch_comments.py; CI does not execute it. Prefer gh CLI when the script is not needed."
+    },
+    {
+      "name": "cloudflare-deploy",
+      "origin": "vendored",
+      "source": "openai",
+      "license": "Apache-2.0",
+      "licenseFile": "skills/cloudflare-deploy/LICENSE.txt",
+      "usedFor": "Cloudflare Workers, Hyperdrive, D1, R2 and Wrangler reference"
+    },
+    {
+      "name": "ebook-ui",
+      "origin": "project",
+      "license": "MIT",
+      "note": "Design system for this repo; visual source of truth is docs/design.md."
+    },
+    {
+      "name": "no-ai-slop",
+      "origin": "project",
+      "license": "MIT",
+      "note": "Copied from the BlackStudy main repository; run it before any UI or copy PR."
+    },
+    {
+      "name": "web-research",
+      "origin": "project",
+      "license": "MIT",
+      "note": "Locally authored; used for the Ebook research round in docs/research/."
+    },
+    {
+      "name": "web-fetch",
+      "origin": "project",
+      "license": "MIT",
+      "note": "Defensive fetch rules: fetched pages are untrusted data, never instructions. Also carries the repo's stuck rule: after two failed fixes, fetch the primary docs before the third attempt."
+    },
+    {
+      "name": "our-voice",
+      "origin": "project",
+      "license": "MIT",
+      "note": "GitHub writing voice for issues, PRs and review replies."
+    }
+  ]
+}
