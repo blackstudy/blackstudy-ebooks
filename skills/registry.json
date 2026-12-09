@@ -14,9 +14,31 @@
       "url": "https://github.com/openai/skills",
       "sha": "49f948faa9258a0c61caceaf225e179651397431",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "gzh0821",
+      "url": "https://github.com/Gzh0821/timeboxed-work",
+      "sha": "88b88461c0bc00c69bcc723623327355f0ca3d3a",
+      "license": "Apache-2.0"
     }
   ],
   "skills": [
+    {
+      "name": "todo-tracker",
+      "origin": "project",
+      "license": "MIT",
+      "usedFor": "The mandatory TODO.md line that opens every code task",
+      "note": "Clean-room tracker written for this repo. The upstream jdrhyne/todo-tracker-skill publishes no license, so none of its text or code is copied."
+    },
+    {
+      "name": "timeboxed-work",
+      "origin": "vendored",
+      "source": "gzh0821",
+      "license": "Apache-2.0",
+      "licenseFile": "skills/timeboxed-work/LICENSE",
+      "usedFor": "Deadline tracking, scope control and handoff for every code task",
+      "note": "The scripts/ PowerShell ports are the supported path on Windows; the upstream Python scripts are not vendored."
+    },
     {
       "name": "ci-cd-and-automation",
       "origin": "vendored",

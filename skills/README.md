@@ -9,10 +9,21 @@ working in this repo, not application code.
 - Vendored skills keep their upstream license file in their own directory.
 - The router below is also repeated in [`AGENTS.md`](../AGENTS.md).
 
+## Start here
+
+Every code task opens with the §0 gate in `AGENTS.md`:
+
+1. `todo-tracker`: one `TODO.md` line with what, why, how, scope, estimate and owner.
+2. `timeboxed-work`: a running timer with its own id, deadline and state file.
+3. `web-fetch`: a primary source for every checkable external claim.
+
+No TODO, no timer, no source, no code.
+
 ## Router
 
 | Task | Read first | Then |
 |---|---|---|
+| Start any code task | `todo-tracker` | `timeboxed-work`, then `web-fetch` |
 | Shape a feature or spec | `spec-driven-development` | `planning-and-task-breakdown` |
 | Plan an implementation | `planning-and-task-breakdown` | `incremental-implementation` |
 | Write code | `incremental-implementation` | `test-driven-development` |
@@ -32,6 +43,11 @@ working in this repo, not application code.
 | Deploy to Cloudflare | `ci-cd-and-automation` | `cloudflare-deploy` |
 
 ## Organised set
+
+### Plan and bound
+
+- `todo-tracker`: the mandatory `TODO.md` line and its lifecycle.
+- `timeboxed-work`: budget, deadline, checkpoints, scope cuts and handoff.
 
 ### Shape
 
@@ -107,5 +123,6 @@ tasks, but anything this project depends on belongs here, reviewed.
 ## License
 
 Project-original skills (`ebook-ui`, `no-ai-slop`, `web-research`, `web-fetch`,
-`our-voice`) are MIT, covered by the root [`LICENSE`](../LICENSE). Vendored
-skills are redistributed under the license file inside each directory.
+`todo-tracker`, `our-voice`) are MIT, covered by the root
+[`LICENSE`](../LICENSE). Vendored skills are redistributed under the license
+file inside each directory; `timeboxed-work` is Apache-2.0.

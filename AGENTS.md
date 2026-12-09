@@ -3,6 +3,37 @@
 Read this before touching the repo. These rules are not suggestions. If a
 request conflicts with them, stop and ask.
 
+## 0. No code without a plan (hard gate)
+
+This rule comes before every other rule. It applies to the main agent, every
+subagent, and any tool-driven agent. "Code" means any edit to a source, test,
+config, workflow, script or skill file, any dependency change, and any PR.
+
+Before the first edit in a task, all four steps are done, in this order:
+
+1. **TODO.** Read `skills/todo-tracker/SKILL.md`, then add one line to
+   `TODO.md` with what changes, why, how, scope, estimate and owner. Reuse an
+   existing line; do not open a duplicate.
+2. **Timer.** Read `skills/timeboxed-work/SKILL.md`, then start a timebox with
+   an explicit budget, its own `--id`, and the TODO line as the task. Put the
+   returned `timebox_id` and `state_file` in the TODO line. No running timer,
+   no edit. Never reuse another agent's id.
+3. **Sources.** Read `skills/web-fetch/SKILL.md` before any claim about an
+   API, version, flag, limit, license or behaviour. Fetch the primary source
+   and put the URL in the TODO line. Never write code from memory when the
+   fact is checkable.
+4. **Then code**, in small slices, checking the timer at every phase boundary.
+
+The order is fixed: TODO, timer, sources, code. Work with no TODO line, no
+running timer, or no source for a checkable claim is a process bug; review
+rejects it.
+
+If the timer expires: stop starting new work, write the handoff, and say what
+is still unverified. Do not silently overrun. If a subagent is spawned, the
+parent creates the TODO line and timer first and passes the `timebox_id`, the
+`state_file` and the task line in the prompt. A child that receives none must
+stop and ask for them before writing code.
+
 ## 1. What this repo is
 
 - The standalone BlackStudy ebook product: shelf, EPUB/PDF reader, synced
@@ -76,14 +107,14 @@ Until then, label previews as previews and never announce a launch.
 Stop and get an explicit yes in the current turn, every time. These do not
 inherit permission from earlier work:
 
-| Action | Why it needs a yes |
-|---|---|
-| Create or push a tag, release or changelog | Tags are public and hard to take back |
-| Create or push a new branch | Branches fan out CI, review and deploy paths |
-| Run E2E, browser, load or high-level test suites | Costly, flaky on a dev machine, and CI owns them |
-| Trigger any live deploy, preview deploy or remote migration | It publishes state users can see |
-| Set repo secrets, variables, branch protection or Actions permissions | Admin-only, and a mistake is not reversible |
-| Add a dependency that changes the license or the runtime | Supply-chain risk |
+| Action                                                                | Why it needs a yes                               |
+| --------------------------------------------------------------------- | ------------------------------------------------ |
+| Create or push a tag, release or changelog                            | Tags are public and hard to take back            |
+| Create or push a new branch                                           | Branches fan out CI, review and deploy paths     |
+| Run E2E, browser, load or high-level test suites                      | Costly, flaky on a dev machine, and CI owns them |
+| Trigger any live deploy, preview deploy or remote migration           | It publishes state users can see                 |
+| Set repo secrets, variables, branch protection or Actions permissions | Admin-only, and a mistake is not reversible      |
+| Add a dependency that changes the license or the runtime              | Supply-chain risk                                |
 
 Say what will change, then wait. "I will not do it without your yes" is a
 correct answer.
@@ -133,6 +164,9 @@ changed after training. Never invent an API, a flag or a version.
 The approved skill set is `skills/`, with provenance in
 `skills/registry.json`. The index and router are in `skills/README.md`.
 
+Rule zero: every task starts with the §0 gate (`todo-tracker`, then
+`timeboxed-work`, then `web-fetch`). The six rules below cover the rest.
+
 Rules:
 
 1. Before a task, read the matching `skills/<name>/SKILL.md` in full. Do not
@@ -150,25 +184,26 @@ Rules:
 
 ### Router
 
-| Task | Read first | Then |
-|---|---|---|
-| Shape a feature or spec | `spec-driven-development` | `planning-and-task-breakdown` |
-| Plan an implementation | `planning-and-task-breakdown` | `incremental-implementation` |
-| Write code | `incremental-implementation` | `test-driven-development` |
-| Fix a bug or red CI | `debugging-and-error-recovery` | `test-driven-development` |
-| Build or change UI | `ebook-ui` | `frontend-ui-engineering`, `no-ai-slop` |
-| Write copy or a README | `no-ai-slop` | `docs/design.md` |
-| Set up or change CI/CD | `ci-cd-and-automation` | `git-workflow-and-versioning` |
-| Review a diff or PR | `code-review-and-quality` | `security-and-hardening` |
-| Touch input, auth, storage or APIs | `security-and-hardening` | `security-best-practices` |
-| Optimise speed or bundle size | `performance-optimization` | — |
-| Research a product or library question | `web-research` | `web-fetch` |
-| Same error after two fixes | `web-fetch` | `debugging-and-error-recovery` |
-| Tag, new branch, E2E or live deploy | `AGENTS.md` §2 "Ask before doing these" | `ci-cd-and-automation` |
-| Write or update a doc or ADR | `documentation-and-adrs` | `docs/writing.md` |
-| Reply to GitHub review comments | `gh-address-comments` | `our-voice` |
-| Write a GitHub issue or PR body | `our-voice` | `docs/writing.md` |
-| Deploy to Cloudflare | `ci-cd-and-automation` | `cloudflare-deploy` |
+| Task                                   | Read first                              | Then                                    |
+| -------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Start any code task                    | `todo-tracker`                          | `timeboxed-work`, then `web-fetch`      |
+| Shape a feature or spec                | `spec-driven-development`               | `planning-and-task-breakdown`           |
+| Plan an implementation                 | `planning-and-task-breakdown`           | `incremental-implementation`            |
+| Write code                             | `incremental-implementation`            | `test-driven-development`               |
+| Fix a bug or red CI                    | `debugging-and-error-recovery`          | `test-driven-development`               |
+| Build or change UI                     | `ebook-ui`                              | `frontend-ui-engineering`, `no-ai-slop` |
+| Write copy or a README                 | `no-ai-slop`                            | `docs/design.md`                        |
+| Set up or change CI/CD                 | `ci-cd-and-automation`                  | `git-workflow-and-versioning`           |
+| Review a diff or PR                    | `code-review-and-quality`               | `security-and-hardening`                |
+| Touch input, auth, storage or APIs     | `security-and-hardening`                | `security-best-practices`               |
+| Optimise speed or bundle size          | `performance-optimization`              | —                                       |
+| Research a product or library question | `web-research`                          | `web-fetch`                             |
+| Same error after two fixes             | `web-fetch`                             | `debugging-and-error-recovery`          |
+| Tag, new branch, E2E or live deploy    | `AGENTS.md` §2 "Ask before doing these" | `ci-cd-and-automation`                  |
+| Write or update a doc or ADR           | `documentation-and-adrs`                | `docs/writing.md`                       |
+| Reply to GitHub review comments        | `gh-address-comments`                   | `our-voice`                             |
+| Write a GitHub issue or PR body        | `our-voice`                             | `docs/writing.md`                       |
+| Deploy to Cloudflare                   | `ci-cd-and-automation`                  | `cloudflare-deploy`                     |
 
 ## 4. Writing docs and GitHub comments
 
@@ -188,7 +223,7 @@ The standard is [`docs/writing.md`](docs/writing.md). It is enforced by
 ## 5. Workflow
 
 ```
-spec -> plan -> failing test -> smallest change -> verify -> review -> PR -> CI -> merge
+TODO + timer -> spec -> plan -> failing test -> smallest change -> verify -> review -> PR -> CI -> merge
 ```
 
 - Branch from `main`: `feat/...`, `fix/...`, `docs/...`, `ci/...`, `chore/...`.
@@ -282,6 +317,9 @@ Merge rules:
 
 A change is done only when:
 
+- [ ] The TODO line is closed or handed off with the exact next step, and the
+      timebox was checked at the end.
+- [ ] Every checkable external claim has a fetched primary source.
 - [ ] `bun run verify` passes locally and in CI.
 - [ ] `bun run docs:check` passes and the doc uses `docs/writing.md`.
 - [ ] The behaviour has a test, or the PR explains why it cannot have one.

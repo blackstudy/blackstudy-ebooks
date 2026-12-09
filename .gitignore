@@ -53,3 +53,11 @@ cloudflare-env.d.ts
 
 # security review output
 AUDIT.md
+
+# agent scratch pads
+/TODO.md
+
+# browser and lighthouse output
+/playwright-report/
+/test-results/
+/.lighthouseci/
